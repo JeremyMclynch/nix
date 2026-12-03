@@ -164,6 +164,11 @@
       recursive = true;
       executable = true;
     };
+    # Dracula color scheme, selectable in qt5ct/qt6ct (Appearance -> Palette)
+    ".config/qt5ct/colors/Dracula.conf".source =
+      "${pkgs.dracula-qt5-theme}/share/qt5ct/colors/Dracula.conf";
+    ".config/qt6ct/colors/Dracula.conf".source =
+      "${pkgs.dracula-qt5-theme}/share/qt5ct/colors/Dracula.conf";
     ".config/wofi" = {
       source = ../../dots/wofi;
       recursive = true;
