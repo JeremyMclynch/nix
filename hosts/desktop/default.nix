@@ -214,7 +214,16 @@ systemd.user.services.capture-card-loopback = {
     mkosi
     rclone
     discord
-    simulide
+    # SimulIDE ships its own icons drawn for a light background (it never uses
+    # the icon theme), so run it without qt5ct's dark palette to keep them legible.
+    (symlinkJoin {
+      name = "simulide";
+      paths = [ simulide ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/simulide --unset QT_QPA_PLATFORMTHEME
+      '';
+    })
     qucs-s
   ];
 
