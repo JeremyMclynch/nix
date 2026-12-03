@@ -214,6 +214,8 @@ systemd.user.services.capture-card-loopback = {
     mkosi
     rclone
     discord
+    simulide
+    qucs-s
   ];
 
   system.stateVersion = "25.11";
