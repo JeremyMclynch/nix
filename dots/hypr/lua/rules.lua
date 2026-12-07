@@ -99,6 +99,19 @@ hl.window_rule({ match = { class = "steam_app_[0-9]+" }, idle_inhibit = "always"
 -- this class, so float them all rather than tiling each popup.
 hl.window_rule({ match = { class = "org\\.kicad\\.kicad" }, float = true })
 
+-- KiCad: don't block input to a window that has an open modal dialog. With
+-- blocking on, a dialog that ends up behind its editor makes KiCad look hung.
+-- modal_parent_blocking is global (no per-window rule), so toggle it on focus.
+local kicadUnblocked = false
+hl.on("window.active", function()
+    local win = hl.get_active_window()
+    local isKicad = win ~= nil and (win.class or ""):match("^org%.kicad%.kicad$") ~= nil
+    if isKicad ~= kicadUnblocked then
+        kicadUnblocked = isKicad
+        hl.config({ general = { modal_parent_blocking = not isKicad } })
+    end
+end)
+
 -- ATLauncher console
 hl.window_rule({ match = { class = "com-atlauncher-App", title = "ATLauncher Console" }, float = true })
 
