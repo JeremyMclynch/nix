@@ -75,6 +75,8 @@ Manager integration.
 - External inputs (Noctalia, anipy-cli) reach modules through those specialArgs.
 - Dotfiles in `dots/` are symlinked to `~/.config/` (see `home/jeremy/common.nix`);
   the whole `dots/hypr` tree is symlinked **identically on every host**.
+  The links point at a **copy in the Nix store** (`home-manager-files`), not at
+  this repo, so edits under `dots/` only take effect after a `nixos-rebuild switch`.
 
 ### Sessions
 
@@ -145,7 +147,8 @@ done
 # 2. Full Hyprland config validation (schema-aware) -> prints "config ok"
 Hyprland --verify-config --config dots/hypr/hyprland.lua
 
-# 3. On a running Hyprland session, apply the live symlinked config
+# 3. After the user runs `sudo nixos-rebuild switch` (~/.config/hypr is a
+#    Nix store copy, so reload alone does NOT pick up repo edits), apply it
 hyprctl reload            # note: hl.env() needs a fresh launch, not reload
 hyprctl version           # confirm the running Hyprland version (0.55.x -> Lua)
 hyprctl configerrors      # list any errors from the currently loaded config

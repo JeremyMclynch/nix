@@ -225,6 +225,7 @@ systemd.user.services.capture-card-loopback = {
       '';
     })
     qucs-s
+    stm32cubemx
   ];
 
   system.stateVersion = "25.11";
